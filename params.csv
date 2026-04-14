@@ -1,0 +1,4 @@
+endpoint_name,params_json,payload_json
+Get Parameters,"{\"table\":1}", 
+Broker Status, , 
+Set Parameters, ,"{\"vdinterval\":5}"
