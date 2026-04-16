@@ -1,0 +1,20 @@
+{
+  "Get Parameters": {
+    "status": "success",
+    "vdinterval": 5,
+    "table": 1,
+    "parameters": [
+      {
+        "tagName": "IS-1-0---ASN_31",
+        "requestID": 1,
+        "dataType": 1,
+        "reg": 70,
+        "mf": 1.0,
+        "vd": 5,
+        "Alarm": "false",
+        "High": 0,
+        "Low": 0
+      }
+    ]
+  }
+}

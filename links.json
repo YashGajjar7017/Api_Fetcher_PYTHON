@@ -1,0 +1,66 @@
+[
+    {
+        "name": "Login Status (After Login)",
+        "method": "GET",
+        "url": "http://192.168.4.1/api/auth/status",
+        "type": "token_only_get"
+    },
+    {
+        "name": "Broker Connect",
+        "method": "POST",
+        "url": "http://192.168.4.1/api/device/broker/connect",
+        "type": "token_only_post"
+    },
+    {
+        "name": "Broker Status",
+        "method": "GET",
+        "url": "http://192.168.4.1/api/device/broker/status",
+        "type": "token_only_get"
+    },
+    {
+        "name": "Set Parameters",
+        "method": "POST",
+        "url": "http://192.168.4.1/api/config/parameters",
+        "type": "custom_payload",
+        "payload": "CUSTOM_PARAMETERS_PAYLOAD"
+    },
+    {
+        "name": "Get Parameters",
+        "method": "GET",
+        "url": "http://192.168.4.1/api/config/parameters?table=1",
+        "type": "token_only_get"
+    },
+    {
+        "name": "Get Inverter Config (Baseline)",
+        "method": "GET",
+        "url": "http://192.168.4.1/api/config/inverter-communication",
+        "type": "token_only_get"
+    },
+    {
+        "name": "Set Inverter Config (OLD PLACEHOLDER)",
+        "method": "POST",
+        "url": "http://192.168.4.1/api/config/inverter-communication",
+        "type": "token_and_payload",
+        "payload": {"param1": "value1"}
+    },
+    {
+        "name": "Set Real Inverter Config",
+        "method": "POST",
+        "url": "http://192.168.4.1/api/config/inverter-communication",
+        "type": "token_and_payload",
+        "payload": "INVERTER_PAYLOAD"
+    },
+    {
+        "name": "Get Inverter Config",
+        "method": "GET",
+        "url": "http://192.168.4.1/api/config/inverter-communication",
+        "type": "token_only_get"
+    },
+    {
+        "name": "Upload Certificate",
+        "method": "POST",
+        "url": "http://192.168.4.1/api/config/certificate",
+        "type": "certificate_payload",
+        "payload": "CERTIFICATE_PAYLOAD"
+    }
+]

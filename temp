@@ -1,0 +1,72 @@
+
+import pandas as pd
+import json
+from FetchDataWithParams import IoTDataFetcher
+
+def check_uuid_status():
+    fetcher = IoTDataFetcher(timeout=30)
+    
+    # Read iot_data.csv UUIDs
+    iot_df = pd.read_csv('iot_data.csv')
+    iot_df = iot_df.dropna(subset=['UUID Name'])
+    iot_df['requestID'] = iot_df['requestID'].fillna(1).astype(int)
+    iot_df['dataType'] = iot_df['dataType'].fillna(1).astype(int)
+    iot_df['Reg'] = iot_df['Reg'].fillna(0).astype(int)
+    iot_df['mf'] = iot_df['mf'].fillna(1.0).astype(float)
+    iot_df['vd'] = iot_df['vd'].fillna(5).astype(int)
+    iot_df['Alarm'] = iot_df['Alarm'].fillna('false')
+    iot_df['High'] = iot_df['High'].fillna(0).astype(int)
+    iot_df['Low'] = iot_df['Low'].fillna(0).astype(int)
+    
+    results = []
+    for _, row in iot_df.iterrows():
+        sr = row['SR No.']
+        uuid_name = row['UUID Name']
+        
+        # Create parameter for this UUID
+        params = {
+            "vdinterval": 5,
+            "table": 1,
+            "parameters": [{
+                "tagName": uuid_name,
+                "requestID": int(row.get('requestID', 1)),
+                "dataType": int(row.get('dataType', 1)),
+                "reg": int(row.get('Reg', 0)),
+                "mf": float(row.get('mf', 1.0)),
+                "vd": int(row.get('vd', 5)),
+                "Alarm": row.get('Alarm', 'false'),
+                "High": int(row.get('High', 0)),
+                "Low": int(row.get('Low', 0))
+            }]
+        }
+        
+        # POST set parameters
+        post_result = fetcher.fetch_data('Set Parameters', params=params)
+        
+        # GET verify
+        get_result = fetcher.fetch_data('Get Parameters')
+        
+        status = 'OK' if get_result else 'FAILED'  # Only check GET success
+        print(f"SR {sr}: {uuid_name} - {status}")
+        
+        results.append({
+            'SR No.': sr,
+            'UUID Name': uuid_name,
+            'status': status
+        })
+    
+    # Save to CSV
+    status_df = pd.DataFrame(results)
+    status_df_simple = status_df[['SR No.', 'UUID Name', 'status']]
+    status_df_simple.to_csv('uuid_result.csv', index=False)
+    status_df.to_csv('uuid_status_detailed.csv', index=False)
+    
+    print("\n" + "="*70)
+    print("Status saved to uuid_result.csv (simple)")
+    print("Status saved to uuid_status_detailed.csv (detailed)")
+    print("="*70)
+    print("\nSummary:")
+    print(status_df_simple)
+
+if __name__ == '__main__':
+    check_uuid_status()
